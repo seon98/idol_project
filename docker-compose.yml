@@ -1,0 +1,28 @@
+services:
+  postgres:
+    image: postgres:18-alpine
+    container_name: stage-postgres
+
+    environment:
+      POSTGRES_DB: stage
+      POSTGRES_USER: stage
+      POSTGRES_PASSWORD: stage_password
+
+    ports:
+      - "5432:5432"
+
+    volumes:
+      # PostgreSQL 18+ stores data in a version-specific subdirectory.
+      - stage_postgres_data:/var/lib/postgresql
+
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U stage -d stage"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+    restart: unless-stopped
+
+
+volumes:
+  stage_postgres_data:

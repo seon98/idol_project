@@ -1,0 +1,23 @@
+# Read-only local API checks; auth writes are exercised by automated tests.
+GET http://127.0.0.1:8000/api/v1/health
+Accept: application/json
+
+###
+GET http://127.0.0.1:8000/api/v1/health/db
+Accept: application/json
+
+###
+GET http://127.0.0.1:8000/api/v1/artists?limit=10
+Accept: application/json
+
+###
+GET http://127.0.0.1:8000/api/v1/posts?category=review&limit=10
+Accept: application/json
+
+###
+GET http://127.0.0.1:8000/api/v1/events?limit=10
+Accept: application/json
+
+###
+GET http://127.0.0.1:8000/api/v1/lounges?period=upcoming&limit=10
+Accept: application/json
